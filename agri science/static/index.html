@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CipherScope — Encrypted Traffic Classification Engine</title>
+  
+  <!-- Tailwind CSS & Chart.js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            orbitron: ['Orbitron', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Outfit', 'Inter', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Light Colorful Mesh Background */
+    .light .cyber-mesh {
+      background: radial-gradient(circle at 10% 15%, rgba(6, 182, 212, 0.15) 0%, transparent 40%),
+                  radial-gradient(circle at 90% 85%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
+                  radial-gradient(circle at 50% 40%, rgba(236, 72, 153, 0.1) 0%, transparent 50%),
+                  linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+    }
+
+    .dark .cyber-mesh {
+      background: radial-gradient(circle at 15% 20%, rgba(6, 182, 212, 0.15) 0%, transparent 40%),
+                  radial-gradient(circle at 85% 75%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
+                  #020617;
+    }
+
+    .grid-lines {
+      background-image: linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    /* Light Colorful Glass Cards */
+    .light .glass-panel {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      box-shadow: 0 10px 30px -5px rgba(148, 163, 184, 0.15), 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .dark .glass-panel {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    .light .glass-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+      transition: all 0.3s ease;
+    }
+    .light .glass-card:hover {
+      border-color: rgba(6, 182, 212, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px -5px rgba(6, 182, 212, 0.2);
+    }
+
+    .dark .glass-card {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    /* Colorful Text Gradients */
+    .colorful-text {
+      background: linear-gradient(135deg, #0284c7 0%, #7c3aed 50%, #db2777 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+  </style>
+</head>
+<body class="cyber-mesh grid-lines min-h-screen flex flex-col text-slate-800 dark:text-slate-100 selection:bg-cyan-500 selection:text-white">
+
+  <!-- ==================== 1. COLORFUL ANIMATED LOGIN PORTAL ==================== -->
+  <div id="login-portal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xl">
+    
+    <!-- Floating Soft Ambient Colorful Orbs -->
+    <div class="absolute w-[500px] h-[500px] rounded-full bg-cyan-400/30 blur-[100px] -top-20 -left-20 animate-pulse"></div>
+    <div class="absolute w-[500px] h-[500px] rounded-full bg-purple-400/30 blur-[100px] -bottom-20 -right-20 animate-pulse"></div>
+    <div class="absolute w-[400px] h-[400px] rounded-full bg-pink-400/25 blur-[100px] top-1/3 right-1/4"></div>
+
+    <div class="relative w-full max-w-md bg-white/95 dark:bg-slate-900/90 backdrop-blur-2xl rounded-3xl p-8 border border-white/80 shadow-[0_20px_50px_rgba(6,182,212,0.2)]">
+      
+      <!-- Brand Header -->
+      <div class="text-center space-y-3 mb-8">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-500 via-purple-500 to-pink-500 p-1 shadow-lg shadow-cyan-500/30">
+          <div class="w-full h-full bg-white dark:bg-slate-950 rounded-[12px] flex items-center justify-center">
+            <i class="fa-solid fa-shield-halved text-2xl text-cyan-600 dark:text-cyan-400"></i>
+          </div>
+        </div>
+        <div>
+          <h1 class="text-2xl font-black font-orbitron tracking-wide text-slate-900 dark:text-white">CIPHERSCOPE</h1>
+          <p class="text-xs font-bold text-cyan-600 dark:text-cyan-400">Encrypted Traffic Classification Engine</p>
+          <div class="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30 text-[11px] font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+            Payload Bytes Opened: 0 (100% Privacy)
+          </div>
+        </div>
+      </div>
+
+      <!-- Login Form -->
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-4 text-xs font-semibold">
+        <div>
+          <label class="block text-slate-700 dark:text-slate-300 mb-1">Access Identifier / Email</label>
+          <div class="relative">
+            <input type="text" id="login-username" value="titans_analyst_2026" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-cyan-500 rounded-xl px-4 py-3 text-slate-900 dark:text-white font-mono focus:outline-none transition-all shadow-inner" required />
+            <i class="fa-solid fa-id-badge absolute right-3.5 top-3.5 text-slate-400"></i>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-700 dark:text-slate-300 mb-1">Encrypted Security Key</label>
+          <div class="relative">
+            <input type="password" id="login-password" value="••••••••••••" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-cyan-500 rounded-xl px-4 py-3 text-slate-900 dark:text-white font-mono focus:outline-none transition-all shadow-inner" required />
+            <i class="fa-solid fa-key absolute right-3.5 top-3.5 text-slate-400"></i>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center text-[11px] text-slate-500 font-medium">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked class="accent-cyan-600 rounded" />
+            <span>Remember session</span>
+          </label>
+          <span class="text-cyan-600 font-bold hover:underline cursor-pointer">Security Spec PDF</span>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 hover:from-cyan-400 hover:to-pink-400 text-white font-black tracking-wider text-xs uppercase shadow-lg shadow-purple-500/25 transition-all flex items-center justify-center gap-2">
+          <span>Authenticate & Launch Engine</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <button type="button" onclick="bypassLoginGuest()" class="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs border border-slate-200 dark:border-slate-700 transition-all flex items-center justify-center gap-2">
+          <i class="fa-solid fa-bolt text-amber-500"></i> Instant Guest Access (Fast Pass)
+        </button>
+      </form>
+
+      <!-- Footer -->
+      <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 text-center text-[11px] text-slate-400 font-medium">
+        TEAM TITANS | WEB-053 | WEBX 2026 Innovation Competition
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== 2. STREAMLINED DASHBOARD APPLICATION ==================== -->
+  <div id="main-app" class="flex-1 flex flex-col hidden">
+    
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('overview')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-purple-500 to-pink-500 p-0.5 shadow-lg shadow-cyan-500/30">
+            <div class="w-full h-full bg-white dark:bg-slate-950 rounded-[9px] flex items-center justify-center text-cyan-600 dark:text-cyan-400 font-black">
+              <i class="fa-solid fa-shield-halved text-lg"></i>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-lg font-black font-orbitron tracking-wider text-slate-900 dark:text-white">CIPHERSCOPE</span>
+              <span class="text-[10px] font-mono font-bold bg-cyan-100 text-cyan-700 dark:bg-cyan-500/10 dark:text-cyan-400 px-2 py-0.5 rounded-full border border-cyan-300 dark:border-cyan-500/30">v1.0 ML</span>
+            </div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">Encrypted Traffic Classification Engine</div>
+          </div>
+        </div>
+
+        <!-- Persistent Privacy Badge -->
+        <div class="hidden md:flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30 text-xs font-bold shadow-sm">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          <span>Privacy: Metadata Only</span>
+          <span class="text-slate-500 border-l border-emerald-200 dark:border-emerald-500/30 pl-2 text-[11px] font-mono">Payload bytes opened: 0</span>
+        </div>
+
+        <!-- Right Side Controls & Theme Toggle -->
+        <div class="flex items-center gap-3">
+          <button onclick="toggleTheme()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-slate-200 transition-all flex items-center gap-1.5" title="Toggle Light/Dark Theme">
+            <i id="theme-icon" class="fa-solid fa-moon text-indigo-500"></i>
+            <span id="theme-text">Dark Mode</span>
+          </button>
+
+          <button onclick="showLoginPortal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-rose-600 flex items-center justify-center text-xs font-bold border border-slate-200 dark:border-slate-700" title="Lock Session">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Bar Tabs (Streamlined to 5 essential pages) -->
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 dark:border-slate-800/80 flex gap-2 text-xs font-bold py-2">
+        <button onclick="switchTab('overview')" id="tab-overview" class="nav-tab active-tab px-4 py-2 rounded-xl text-cyan-700 bg-cyan-50 border border-cyan-200 dark:text-cyan-400 dark:bg-slate-900/90 dark:border-cyan-500/40 flex items-center gap-2 whitespace-nowrap shadow-sm">
+          📊 Overview
+        </button>
+        <button onclick="switchTab('classify')" id="tab-classify" class="nav-tab px-4 py-2 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 whitespace-nowrap transition-all">
+          ⚡ Classify Flow
+        </button>
+        <button onclick="switchTab('evaluation')" id="tab-evaluation" class="nav-tab px-4 py-2 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 whitespace-nowrap transition-all">
+          📈 Evaluation
+        </button>
+        <button onclick="switchTab('privacy')" id="tab-privacy" class="nav-tab px-4 py-2 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 whitespace-nowrap transition-all">
+          🔒 Privacy
+        </button>
+        <button onclick="switchTab('about')" id="tab-about" class="nav-tab px-4 py-2 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 whitespace-nowrap transition-all">
+          👥 Team & About
+        </button>
+        <button onclick="switchTab('datastore'); loadDataStore();" id="tab-datastore" class="nav-tab px-4 py-2 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 whitespace-nowrap transition-all">
+          🗄️ Data Store
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content Body -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+      <!-- PAGE 1: OVERVIEW / HOME -->
+      <section id="page-overview" class="page-content space-y-8">
+        
+        <!-- Hero Banner Section -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 p-1 shadow-2xl">
+          <div class="bg-white/95 dark:bg-slate-950/90 rounded-[22px] p-8 md:p-12 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 text-cyan-700 dark:bg-cyan-500/10 dark:text-cyan-400 text-xs font-extrabold border border-cyan-200">
+              🛡️ WEBX 2026 Innovation Entry
+            </div>
+            <h1 class="text-3xl md:text-5xl font-black font-orbitron tracking-tight text-slate-900 dark:text-white leading-tight">
+              Classify Encrypted Traffic <span class="colorful-text">Without Decrypting It</span>.
+            </h1>
+            <p class="text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+              CipherScope processes non-payload flow statistics using a scikit-learn Random Forest classifier to accurately predict encrypted application categories with probability calibration and signal evidence.
+            </p>
+            <div class="flex flex-wrap gap-4 pt-2 font-bold">
+              <button onclick="switchTab('classify')" class="px-6 py-3.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-cyan-500/25 flex items-center gap-2">
+                ⚡ Start Classifying Flow
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="glass-card rounded-2xl p-5 border border-emerald-200 dark:border-slate-800 bg-emerald-50/50 dark:bg-slate-900">
+            <div class="flex justify-between items-center text-slate-500 text-xs font-extrabold uppercase mb-2">
+              <span>Payload Bytes Opened</span>
+              <span class="text-emerald-600 dark:text-emerald-400 text-lg">🔒</span>
+            </div>
+            <div class="text-4xl font-black text-emerald-600 dark:text-emerald-400 font-mono">0</div>
+            <div class="text-xs font-semibold text-slate-500 mt-1">100% Privacy Guaranteed</div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border border-cyan-200 dark:border-slate-800 bg-cyan-50/50 dark:bg-slate-900">
+            <div class="flex justify-between items-center text-slate-500 text-xs font-extrabold uppercase mb-2">
+              <span>Demo Traffic Types</span>
+              <span class="text-cyan-600 dark:text-cyan-400 text-lg">📊</span>
+            </div>
+            <div class="text-4xl font-black text-cyan-600 dark:text-cyan-400 font-mono">6</div>
+            <div class="text-xs font-semibold text-slate-500 mt-1">Video, Voice, Web, FTP, Game, Other</div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border border-purple-200 dark:border-slate-800 bg-purple-50/50 dark:bg-slate-900">
+            <div class="flex justify-between items-center text-slate-500 text-xs font-extrabold uppercase mb-2">
+              <span>Methods Compared</span>
+              <span class="text-purple-600 dark:text-purple-400 text-lg">⚖️</span>
+            </div>
+            <div class="text-4xl font-black text-purple-600 dark:text-purple-400 font-mono">3</div>
+            <div class="text-xs font-semibold text-slate-500 mt-1">Random Forest vs DT vs NB</div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border border-amber-200 dark:border-slate-800 bg-amber-50/50 dark:bg-slate-900">
+            <div class="flex justify-between items-center text-slate-500 text-xs font-extrabold uppercase mb-2">
+              <span>Working ML Pipeline</span>
+              <span class="text-amber-600 dark:text-amber-400 text-lg">✓✓</span>
+            </div>
+            <div class="text-4xl font-black text-amber-600 dark:text-amber-400 font-mono">1</div>
+            <div class="text-xs font-semibold text-slate-500 mt-1">Scikit-Learn Random Forest</div>
+          </div>
+        </div>
+
+        <!-- Traffic Distribution Chart -->
+        <div class="glass-panel rounded-2xl p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              📊 Benchmark Traffic Category Distribution
+            </h3>
+            <span class="text-xs text-slate-500 font-mono font-bold">Metadata Flow Samples</span>
+          </div>
+          <div class="h-64 relative flex items-center justify-center">
+            <canvas id="trafficDistChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- PAGE 2: CLASSIFY FLOW -->
+      <section id="page-classify" class="page-content hidden space-y-8">
+        <div>
+          <h2 class="text-2xl font-black font-orbitron text-slate-900 dark:text-white">Classify Encrypted Flow</h2>
+          <p class="text-xs text-slate-500 font-semibold">Input flow metadata parameters to run Random Forest classification</p>
+        </div>
+
+        <!-- Pipeline Stepper Visual -->
+        <div class="grid grid-cols-5 gap-2 text-center text-xs font-bold">
+          <div class="glass-card p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div class="text-slate-400">1. INPUT</div>
+            <div class="text-slate-800 dark:text-slate-200 mt-1">Flow Metadata</div>
+          </div>
+          <div class="glass-card p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div class="text-slate-400">2. FEATURE</div>
+            <div class="text-cyan-600 dark:text-cyan-400 mt-1">Extraction</div>
+          </div>
+          <div class="glass-card p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div class="text-slate-400">3. CLASSIFY</div>
+            <div class="text-purple-600 dark:text-purple-400 mt-1">Random Forest</div>
+          </div>
+          <div class="glass-card p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div class="text-slate-400">4. CONFIDENCE</div>
+            <div class="text-emerald-600 dark:text-emerald-400 mt-1">Calibrated %</div>
+          </div>
+          <div class="glass-card p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div class="text-slate-400">5. EXPLANATION</div>
+            <div class="text-pink-600 dark:text-pink-400 mt-1">Why This Result</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Form Inputs (5 cols) -->
+          <div class="lg:col-span-5 glass-panel rounded-2xl p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-3 flex items-center gap-2">
+              ⚙️ Flow Metadata Form
+            </h3>
+            
+            <form id="classify-form" onsubmit="handleFormClassify(event)" class="space-y-3.5 text-xs font-semibold">
+              <div>
+                <label class="text-slate-700 dark:text-slate-300">Flow Duration (ms)</label>
+                <input type="number" id="inp-duration" value="120000" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono focus:border-cyan-500 focus:outline-none" required />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-slate-700 dark:text-slate-300">Packet Count</label>
+                  <input type="number" id="inp-packet-count" value="7200" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono focus:border-cyan-500 focus:outline-none" required />
+                </div>
+                <div>
+                  <label class="text-slate-700 dark:text-slate-300">Avg Packet Size (B)</label>
+                  <input type="number" step="0.1" id="inp-avg-size" value="1420.5" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono focus:border-cyan-500 focus:outline-none" required />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-slate-700 dark:text-slate-300">Packet Size Std (B)</label>
+                  <input type="number" step="0.1" id="inp-size-std" value="185.2" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono focus:border-cyan-500 focus:outline-none" required />
+                </div>
+                <div>
+                  <label class="text-slate-700 dark:text-slate-300">Protocol</label>
+                  <select id="inp-protocol" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono focus:border-cyan-500 focus:outline-none">
+                    <option value="TCP">TCP</option>
+                    <option value="UDP">UDP</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-slate-700 dark:text-slate-300">Bytes Sent</label>
+                  <input type="number" id="inp-bytes-sent" value="350000" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono focus:border-cyan-500 focus:outline-none" required />
+                </div>
+                <div>
+                  <label class="text-slate-700 dark:text-slate-300">Bytes Received</label>
+                  <input type="number" id="inp-bytes-rec" value="18500000" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono focus:border-cyan-500 focus:outline-none" required />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-slate-700 dark:text-slate-300">Avg Inter-Packet Time (ms)</label>
+                  <input type="number" step="0.1" id="inp-ipt" value="16.6" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono focus:border-cyan-500 focus:outline-none" required />
+                </div>
+                <div>
+                  <label class="text-slate-700 dark:text-slate-300">Inter-Packet Time Std (ms)</label>
+                  <input type="number" step="0.1" id="inp-ipt-std" value="4.8" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono focus:border-cyan-500 focus:outline-none" required />
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-black tracking-wider text-xs rounded-xl transition-all shadow-md shadow-cyan-500/20 uppercase">
+                ⚡ Run Classification Engine
+              </button>
+            </form>
+          </div>
+
+          <!-- Output Prediction Result Card (7 cols) -->
+          <div class="lg:col-span-7 space-y-6">
+            <div id="prediction-result-container">
+              <div class="glass-panel rounded-2xl p-8 text-center text-slate-500 border border-slate-200 dark:border-slate-800 font-semibold">
+                <p>Submit the metadata input form on the left to display classification prediction, calibrated confidence, and evidence explanation.</p>
+              </div>
+            </div>
+
+            <!-- Flow Fingerprint Timeline -->
+            <div id="timeline-container"></div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- PAGE 3: EVALUATION -->
+      <section id="page-evaluation" class="page-content hidden space-y-8">
+        <div>
+          <h2 class="text-2xl font-black font-orbitron text-slate-900 dark:text-white">Model Evaluation & Benchmark</h2>
+          <p class="text-xs text-slate-500 font-semibold">Accuracy, Precision, Recall, F1 score, Confusion Matrix, and Baseline comparison</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4" id="eval-metrics-cards">
+          <!-- Evaluated metrics injected dynamically -->
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Confusion Matrix (7 cols) -->
+          <div class="lg:col-span-7" id="confusion-matrix-container"></div>
+
+          <!-- Baseline Method Comparison (5 cols) -->
+          <div class="lg:col-span-5 glass-panel rounded-2xl p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-3 flex items-center gap-2">
+              ⚖️ Baseline Method Comparison
+            </h3>
+            <div id="baseline-comparison-list" class="space-y-3 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- PAGE 4: PRIVACY -->
+      <section id="page-privacy" class="page-content hidden space-y-8">
+        <div>
+          <h2 class="text-2xl font-black font-orbitron text-slate-900 dark:text-white">Privacy Verification & Architecture</h2>
+          <p class="text-xs text-slate-500 font-semibold">Explicit zero-payload analysis guarantee & metadata field breakdown</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="flex items-center gap-3 text-emerald-700 dark:text-emerald-400 font-bold border-b border-slate-200 dark:border-slate-800 pb-3">
+            <span>🔒 Non-Negotiable Privacy Rule: Payload Bytes Opened = 0</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+            CipherScope operates strictly on statistical flow-level network metadata. It never opens, decrypts, inspects, or stores payload content, headers, or user message bytes. This guarantees compliance with privacy standards while enabling cybersecurity visibility over encrypted traffic.
+          </p>
+
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 pt-2">Supported Metadata Fields Used:</h4>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs font-medium">
+            <div class="glass-card p-3 rounded-xl border border-slate-200 dark:border-slate-800"><span class="text-cyan-700 dark:text-cyan-400 font-mono font-bold">duration</span> (ms)</div>
+            <div class="glass-card p-3 rounded-xl border border-slate-200 dark:border-slate-800"><span class="text-cyan-700 dark:text-cyan-400 font-mono font-bold">packet_count</span></div>
+            <div class="glass-card p-3 rounded-xl border border-slate-200 dark:border-slate-800"><span class="text-cyan-700 dark:text-cyan-400 font-mono font-bold">avg_packet_size</span> (Bytes)</div>
+            <div class="glass-card p-3 rounded-xl border border-slate-200 dark:border-slate-800"><span class="text-cyan-700 dark:text-cyan-400 font-mono font-bold">packet_size_std</span> (Bytes)</div>
+            <div class="glass-card p-3 rounded-xl border border-slate-200 dark:border-slate-800"><span class="text-cyan-700 dark:text-cyan-400 font-mono font-bold">bytes_sent</span></div>
+            <div class="glass-card p-3 rounded-xl border border-slate-200 dark:border-slate-800"><span class="text-cyan-700 dark:text-cyan-400 font-mono font-bold">bytes_received</span></div>
+            <div class="glass-card p-3 rounded-xl border border-slate-200 dark:border-slate-800"><span class="text-cyan-700 dark:text-cyan-400 font-mono font-bold">upload_download_ratio</span></div>
+            <div class="glass-card p-3 rounded-xl border border-slate-200 dark:border-slate-800"><span class="text-cyan-700 dark:text-cyan-400 font-mono font-bold">packets_per_second</span></div>
+            <div class="glass-card p-3 rounded-xl border border-slate-200 dark:border-slate-800"><span class="text-cyan-700 dark:text-cyan-400 font-mono font-bold">avg_inter_packet_time</span></div>
+            <div class="glass-card p-3 rounded-xl border border-slate-200 dark:border-slate-800"><span class="text-cyan-700 dark:text-cyan-400 font-mono font-bold">inter_packet_time_std</span></div>
+            <div class="glass-card p-3 rounded-xl border border-slate-200 dark:border-slate-800"><span class="text-cyan-700 dark:text-cyan-400 font-mono font-bold">protocol</span> (TCP/UDP)</div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- PAGE 5: ABOUT / TEAM -->
+      <section id="page-about" class="page-content hidden space-y-8">
+        <div>
+          <h2 class="text-2xl font-black font-orbitron text-slate-900 dark:text-white">TEAM TITANS & Project References</h2>
+          <p class="text-xs text-slate-500 font-semibold">WEBX — Into the Web of Innovation 2026 | ID: WEB-053 | Problem No. 35</p>
+        </div>
+
+        <!-- Team Table -->
+        <div class="glass-panel rounded-2xl p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-3 flex items-center gap-2">
+            👥 Team Members
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead>
+                <tr class="text-slate-500 border-b border-slate-200 dark:border-slate-800 font-bold">
+                  <th class="p-3">Role</th>
+                  <th class="p-3">Name</th>
+                  <th class="p-3">Registration No.</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-semibold">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30">
+                  <td class="p-3 font-extrabold text-cyan-700 dark:text-cyan-400">Team Lead</td>
+                  <td class="p-3 text-slate-900 dark:text-white font-extrabold">SHREEKANTHACHARI R S</td>
+                  <td class="p-3 font-mono text-slate-600 dark:text-slate-300">99240040171</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30">
+                  <td class="p-3 text-slate-500">Member</td>
+                  <td class="p-3 text-slate-800 dark:text-white">TIRUMALA RAM PRASAD</td>
+                  <td class="p-3 font-mono text-slate-600 dark:text-slate-300">99240040258</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30">
+                  <td class="p-3 text-slate-500">Member</td>
+                  <td class="p-3 text-slate-800 dark:text-white">KOLA VINAY DURGA</td>
+                  <td class="p-3 font-mono text-slate-600 dark:text-slate-300">99240040260</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30">
+                  <td class="p-3 text-slate-500">Member</td>
+                  <td class="p-3 text-slate-800 dark:text-white">PUTTABOINA VENKATA RAMANA</td>
+                  <td class="p-3 font-mono text-slate-600 dark:text-slate-300">99240040153</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Research References -->
+        <div class="glass-panel rounded-2xl p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-3 flex items-center gap-2">
+            📚 Research References
+          </h3>
+          <ol class="list-decimal list-inside space-y-2 text-xs text-slate-700 dark:text-slate-300 font-medium">
+            <li>G. Draper-Gil, A. H. Lashkari, M. S. I. Mamun, A. A. Ghorbani, “Characterization of Encrypted and VPN Traffic Using Time-Related Features,” ICISSP, 2016.</li>
+            <li>W. Wang et al., “End-to-End Encrypted Traffic Classification with One-Dimensional Convolution Neural Networks,” IEEE ISI, 2017.</li>
+            <li>S. Rezaei and X. Liu, “Deep Learning for Encrypted Traffic Classification: An Overview,” IEEE Communications Magazine, 2019.</li>
+            <li>L. Breiman, “Random Forests,” Machine Learning, 45(1), 2001.</li>
+            <li>A. Niculescu-Mizil and R. Caruana, “Predicting Good Probabilities for Supervised Learning,” ICML, 2005.</li>
+            <li>F. Pedregosa et al., “Scikit-learn: Machine Learning in Python,” JMLR, 12, 2011.</li>
+            <li>Open-source documentation: FastAPI, React, Vite and Recharts.</li>
+          </ol>
+        </div>
+      </section>
+
+
+      <!-- PAGE 6: CLASSIFIED DATA STORE -->
+      <section id="page-datastore" class="page-content hidden space-y-6">
+
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-black font-orbitron text-slate-900 dark:text-white flex items-center gap-2">
+              🗄️ Classified Data Store
+            </h2>
+            <p class="text-xs text-slate-500 font-semibold mt-1">Only the flows you classify or scan are stored here — manage or delete records anytime</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="loadDataStore()" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs font-extrabold rounded-xl flex items-center gap-2 hover:from-cyan-400 hover:to-blue-500 transition-all shadow-lg shadow-cyan-500/20">
+              🔄 Refresh
+            </button>
+            <button onclick="exportCSV()" class="px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xs font-extrabold rounded-xl flex items-center gap-2 hover:opacity-90 transition-all shadow-lg shadow-emerald-500/20">
+              📥 Export CSV
+            </button>
+            <button onclick="clearAllStoreData()" class="px-4 py-2 bg-gradient-to-r from-rose-500 to-pink-600 text-white text-xs font-extrabold rounded-xl flex items-center gap-2 hover:opacity-90 transition-all shadow-lg shadow-rose-500/20">
+              🗑️ Clear All Data
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Cards Row -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4" id="ds-stats-row">
+          <div class="glass-card rounded-2xl p-4 border border-cyan-200 bg-cyan-50/50 dark:bg-slate-900">
+            <div class="text-[10px] font-extrabold text-slate-500 uppercase mb-1">Total Stored</div>
+            <div class="text-3xl font-black text-cyan-600 font-mono" id="ds-total">—</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 border border-emerald-200 bg-emerald-50/50 dark:bg-slate-900">
+            <div class="text-[10px] font-extrabold text-slate-500 uppercase mb-1">Avg Confidence</div>
+            <div class="text-3xl font-black text-emerald-600 font-mono" id="ds-avg-conf">—</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 border border-rose-200 bg-rose-50/50 dark:bg-slate-900">
+            <div class="text-[10px] font-extrabold text-slate-500 uppercase mb-1">Suspicious / Spam</div>
+            <div class="text-3xl font-black text-rose-600 font-mono" id="ds-review">—</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 border border-purple-200 bg-purple-50/50 dark:bg-slate-900">
+            <div class="text-[10px] font-extrabold text-slate-500 uppercase mb-1">Top Class</div>
+            <div class="text-sm font-black text-purple-600 font-mono leading-tight mt-1" id="ds-top-class">—</div>
+          </div>
+        </div>
+
+        <!-- Class Breakdown Mini Bars -->
+        <div class="glass-panel rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+          <h3 class="text-sm font-extrabold text-slate-700 dark:text-slate-200 mb-4 flex items-center gap-2">📊 Class Breakdown (from DB)</h3>
+          <div id="ds-class-breakdown" class="space-y-2.5">
+            <div class="text-xs text-slate-400 font-semibold">Loading...</div>
+          </div>
+        </div>
+
+        <!-- Classifications Table -->
+        <div class="glass-panel rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+            <h3 class="text-sm font-extrabold text-slate-800 dark:text-white flex items-center gap-2">
+              📋 Your Stored Classifications
+            </h3>
+            <span class="text-[11px] font-mono text-slate-500" id="ds-table-count">Loading...</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead class="bg-slate-50 dark:bg-slate-900/80">
+                <tr class="text-left text-[10px] font-extrabold uppercase text-slate-500 tracking-wider">
+                  <th class="px-4 py-3">#</th>
+                  <th class="px-4 py-3">Flow ID</th>
+                  <th class="px-4 py-3">Predicted Class</th>
+                  <th class="px-4 py-3">Confidence</th>
+                  <th class="px-4 py-3">Threat / Anomaly Status</th>
+                  <th class="px-4 py-3">Review Status</th>
+                  <th class="px-4 py-3">Timestamp</th>
+                  <th class="px-4 py-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="ds-table-body" class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr><td colspan="8" class="px-4 py-8 text-center text-slate-400 font-semibold">Loading data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- DB Info Banner -->
+        <div class="glass-card rounded-2xl p-4 border border-indigo-200 bg-indigo-50/40 flex flex-wrap gap-4 items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🔒</span>
+            <div>
+              <div class="text-xs font-extrabold text-indigo-800">Local SQLite Database</div>
+              <div class="text-[11px] text-indigo-600 font-semibold">backend/db/cipherscope.db · Stores your live classifications & anomaly scans · 0 payload bytes opened</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-100 border border-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse inline-block"></span>
+            <span class="text-[11px] font-extrabold text-emerald-700">Database Live</span>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-900 glass-panel py-6 text-center text-xs text-slate-500 font-semibold">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+        <div>CipherScope — Encrypted Traffic Classification Engine | TEAM TITANS (WEB-053)</div>
+        <div>Payload Bytes Opened: 0 | Privacy Guaranteed</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Client Script -->
+  <script>
+    const DEFAULT_VIDEO_SAMPLE = {
+      duration: 120000, packet_count: 7200, avg_packet_size: 1420.5, packet_size_std: 185.2, bytes_sent: 350000, bytes_received: 18500000, avg_inter_packet_time: 16.6, inter_packet_time_std: 4.8, protocol: "TCP"
+    };
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const themeIcon = document.getElementById('theme-icon');
+      const themeText = document.getElementById('theme-text');
+
+      if (html.classList.contains('light')) {
+        html.classList.remove('light');
+        html.classList.add('dark');
+        themeIcon.className = "fa-solid fa-sun text-amber-400";
+        themeText.innerText = "Light Mode";
+      } else {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        themeIcon.className = "fa-solid fa-moon text-indigo-600";
+        themeText.innerText = "Dark Mode";
+      }
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email')?.value || 'analyst@cipherscope.local';
+      window._userEmail = email;
+      fetch('/login', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({email}) });
+      document.getElementById('login-portal').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+    }
+
+    function bypassLoginGuest() {
+      window._userEmail = 'guest@cipherscope.local';
+      fetch('/login', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({email:'guest@cipherscope.local'}) });
+      document.getElementById('login-portal').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+    }
+
+    // ─── DATA STORE FUNCTIONS ─────────────────────────────────────────────────
+
+    const CLASS_COLORS = {
+      'Video Streaming': 'cyan',
+      'Voice/Call': 'emerald',
+      'Web Browsing': 'purple',
+      'File Transfer': 'pink',
+      'Gaming': 'amber',
+      'Other': 'slate'
+    };
+
+    const STATUS_BADGE = {
+      'High Confidence': '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold border border-emerald-200">✅ High</span>',
+      'Needs Review':    '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-bold border border-amber-200">⚠️ Review</span>',
+      'Moderate':        '<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold border border-blue-200">🔵 Moderate</span>',
+    };
+
+    async function loadDataStore() {
+      try {
+        const statsRes = await fetch('/db/stats');
+        const stats = await statsRes.json();
+
+        document.getElementById('ds-total').textContent = stats.total_classified;
+        document.getElementById('ds-avg-conf').textContent = stats.avg_confidence_pct.toFixed(1) + '%';
+        document.getElementById('ds-review').textContent = stats.suspicious_count !== undefined ? stats.suspicious_count : stats.needs_review_count;
+        document.getElementById('ds-top-class').textContent = stats.by_class[0]?.class || 'Empty';
+
+        const maxCount = Math.max(...(stats.by_class.map(b => b.count)), 1);
+        const breakdownColors = ['cyan', 'emerald', 'purple', 'pink', 'amber', 'slate'];
+        document.getElementById('ds-class-breakdown').innerHTML = stats.by_class.length
+          ? stats.by_class.map((b, i) => {
+              const c = breakdownColors[i % breakdownColors.length];
+              const pct = Math.round((b.count / maxCount) * 100);
+              return `
+                <div class="space-y-1">
+                  <div class="flex justify-between text-xs font-bold">
+                    <span class="text-${c}-700 dark:text-${c}-400">${b.class}</span>
+                    <span class="text-slate-500 font-mono">${b.count} flow${b.count !== 1 ? 's' : ''}</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-900 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-${c}-400 to-${c}-600 rounded-full transition-all duration-700" style="width:${pct}%"></div>
+                  </div>
+                </div>`;
+            }).join('')
+          : '<div class="text-xs text-slate-400 font-semibold">Store is clean! Go to Classify Flow or Unusual & Suspicious Traffic to try your own flows.</div>';
+
+        const rowsRes = await fetch('/db/classifications');
+        const rowsData = await rowsRes.json();
+        const rows = rowsData.classifications || [];
+
+        document.getElementById('ds-table-count').textContent = `${rows.length} record${rows.length !== 1 ? 's' : ''} stored`;
+
+        if (rows.length === 0) {
+          document.getElementById('ds-table-body').innerHTML =
+            `<tr><td colspan="8" class="px-4 py-10 text-center text-slate-400 font-semibold">No pre-seeded data — only flows you test in Classify Flow or Suspicious Traffic will appear here!</td></tr>`;
+          return;
+        }
+
+        const classColor = (cls) => CLASS_COLORS[cls] || 'slate';
+        document.getElementById('ds-table-body').innerHTML = rows.map((r, idx) => {
+          const c = classColor(r.predicted_class);
+          const badge = STATUS_BADGE[r.review_status] || `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold">${r.review_status}</span>`;
+          const conf = parseFloat(r.confidence_percentage).toFixed(1);
+          const ts = r.classified_at ? r.classified_at.replace('T',' ').replace(/\.\d+/,'') : '—';
+          const aScore = r.anomaly_score || 0;
+          const aVerdict = r.anomaly_verdict || 'Normal / Benign';
+          let anomBadge = `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold border border-emerald-200 text-[11px]">🟢 Normal (${aScore})</span>`;
+          if (aScore >= 60) {
+            anomBadge = `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-extrabold border border-rose-300 text-[11px]">🚨 ${aVerdict} (${aScore}/100)</span>`;
+          } else if (aScore >= 30) {
+            anomBadge = `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold border border-amber-300 text-[11px]">⚠️ ${aVerdict} (${aScore}/100)</span>`;
+          }
+
+          return `
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
+              <td class="px-4 py-3 font-mono text-slate-400">${rows.length - idx}</td>
+              <td class="px-4 py-3 font-mono font-bold text-slate-700 dark:text-slate-300">${r.flow_id || 'FL-UNKNOWN'}</td>
+              <td class="px-4 py-3">
+                <span class="px-2 py-1 rounded-lg bg-${c}-100 text-${c}-700 font-extrabold border border-${c}-200 text-[11px]">${r.predicted_class}</span>
+              </td>
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-14 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full" style="width:${conf}%"></div>
+                  </div>
+                  <span class="font-mono font-black text-slate-700 dark:text-slate-200">${conf}%</span>
+                </div>
+              </td>
+              <td class="px-4 py-3">${anomBadge}</td>
+              <td class="px-4 py-3">${badge}</td>
+              <td class="px-4 py-3 font-mono text-slate-400 text-[11px]">${ts}</td>
+              <td class="px-4 py-3 text-right">
+                <button onclick="deleteStoreRow(${r.id})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 font-extrabold text-[11px] transition-all" title="Delete this record">
+                  🗑️ Delete
+                </button>
+              </td>
+            </tr>`;
+        }).join('');
+
+      } catch(err) {
+        document.getElementById('ds-table-body').innerHTML =
+          `<tr><td colspan="8" class="px-4 py-6 text-center text-rose-500 font-semibold">Error loading data: ${err.message}</td></tr>`;
+      }
+    }
+
+    async function deleteStoreRow(rowId) {
+      try {
+        await fetch('/db/delete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: rowId })
+        });
+        await loadDataStore();
+      } catch (err) {
+        alert('Delete failed: ' + err.message);
+      }
+    }
+
+    async function clearAllStoreData() {
+      try {
+        await fetch('/db/clear', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({})
+        });
+        await loadDataStore();
+      } catch (err) {
+        alert('Clear failed: ' + err.message);
+      }
+    }
+
+    function exportCSV() {
+      fetch('/db/classifications')
+        .then(r => r.json())
+        .then(d => {
+          const rows = d.classifications || [];
+          if (!rows.length) { alert('No data to export yet!'); return; }
+          const headers = ['ID','Flow ID','Predicted Class','Confidence %','Anomaly Score','Anomaly Verdict','Review Status','User Email','Classified At','Latency ms'];
+          const csvRows = [headers.join(','), ...rows.map(r =>
+            [r.id, r.flow_id, `"${r.predicted_class}"`, parseFloat(r.confidence_percentage).toFixed(2),
+             r.anomaly_score || 0, `"${r.anomaly_verdict || 'Normal'}"`, `"${r.review_status}"`, r.user_email, r.classified_at, r.latency_ms].join(',')
+          )];
+          const blob = new Blob([csvRows.join('\n')], {type:'text/csv'});
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a'); a.href = url;
+          a.download = `cipherscope_classifications_${Date.now()}.csv`;
+          a.click(); URL.revokeObjectURL(url);
+        });
+    }
+
+    // ─── END DATA STORE ───────────────────────────────────────────────────────
+
+    function showLoginPortal() {
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('login-portal').classList.remove('hidden');
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.page-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.nav-tab').forEach(el => {
+        el.classList.remove('text-cyan-700', 'bg-cyan-50', 'border', 'border-cyan-200', 'dark:text-cyan-400', 'dark:bg-slate-900/90', 'dark:border-cyan-500/40', 'shadow-sm');
+        el.classList.add('text-slate-600', 'dark:text-slate-400');
+      });
+
+      const activePage = document.getElementById('page-' + tabId);
+      const activeTab = document.getElementById('tab-' + tabId);
+
+      if (activePage) activePage.classList.remove('hidden');
+      if (activeTab) {
+        activeTab.classList.remove('text-slate-600', 'dark:text-slate-400');
+        activeTab.classList.add('text-cyan-700', 'bg-cyan-50', 'border', 'border-cyan-200', 'dark:text-cyan-400', 'dark:bg-slate-900/90', 'dark:border-cyan-500/40', 'shadow-sm');
+      }
+    }
+
+    async function handleFormClassify(e) {
+      e.preventDefault();
+      const metadata = {
+        duration: parseFloat(document.getElementById('inp-duration').value),
+        packet_count: parseInt(document.getElementById('inp-packet-count').value),
+        avg_packet_size: parseFloat(document.getElementById('inp-avg-size').value),
+        packet_size_std: parseFloat(document.getElementById('inp-size-std').value),
+        protocol: document.getElementById('inp-protocol').value,
+        bytes_sent: parseInt(document.getElementById('inp-bytes-sent').value),
+        bytes_received: parseInt(document.getElementById('inp-bytes-rec').value),
+        avg_inter_packet_time: parseFloat(document.getElementById('inp-ipt').value),
+        inter_packet_time_std: parseFloat(document.getElementById('inp-ipt-std').value)
+      };
+      await runPrediction(metadata, false);
+    }
+
+    async function runPrediction(metadata, skipDbSave = false) {
+      const container = document.getElementById('prediction-result-container');
+      container.innerHTML = `<div class="p-8 text-center text-cyan-600 font-extrabold"><div>Running Random Forest Classifier & Suspicious Traffic Analysis...</div></div>`;
+
+      try {
+        const payload = { ...metadata, skip_db_save: skipDbSave };
+        const res = await fetch('/predict', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-User-Email': window._userEmail || 'analyst@cipherscope.local'
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        renderPredictionCard(data);
+        renderTimeline(metadata);
+      } catch (err) {
+        container.innerHTML = `<div class="p-4 bg-rose-50 text-rose-700 rounded-xl border border-rose-200 text-xs font-bold">Prediction failed: ${err.message}</div>`;
+      }
+    }
+
+    function renderPredictionCard(res) {
+      const container = document.getElementById('prediction-result-container');
+      const isReview = res.review_status === "Needs Review";
+      const anom = res.anomaly_analysis || { anomaly_score: 0, verdict: 'Normal / Benign', risk_level: 'Low Risk (Normal Baseline)', primary_threat: 'None', detected_flags: [], feature_diagnostics: [], recommendation: '' };
+      const score = anom.anomaly_score || 0;
+      const isHigh = score >= 60;
+      const isMed = score >= 30 && score < 60;
+      const isSuspicious = score >= 30;
+
+      const probsHtml = Object.entries(res.class_probabilities)
+        .sort((a,b) => b[1] - a[1])
+        .map(([cls, p]) => {
+          const pct = (p * 100).toFixed(1);
+          const isTop = cls === res.predicted_class;
+          return `
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-bold">
+                <span class="${isTop ? "text-cyan-700 dark:text-cyan-400" : "text-slate-500 dark:text-slate-400"}">${cls} ${isTop ? "✓" : ""}</span>
+                <span class="${isTop ? "text-cyan-700 dark:text-cyan-400" : "text-slate-500 dark:text-slate-400"} font-mono">${pct}%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 dark:bg-slate-950 rounded-full overflow-hidden border border-slate-200 dark:border-slate-800">
+                <div class="h-full ${isTop ? "bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500" : "bg-slate-300 dark:bg-slate-700"}" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      const signalsHtml = res.top_signals.map(s => `
+        <li class="flex items-start gap-2 text-slate-700 dark:text-slate-300 font-semibold">
+          <span class="text-cyan-600 dark:text-cyan-400 mt-0.5">•</span>
+          <span>${s}</span>
+        </li>
+      `).join('');
+
+      const flagsHtml = (anom.detected_flags || []).map(f => `
+        <li class="flex items-start gap-2 text-slate-700 dark:text-slate-200 font-semibold">
+          <span class="${isHigh ? 'text-rose-600' : isMed ? 'text-amber-600' : 'text-emerald-600'} font-black mt-0.5">${isHigh ? '⚠️' : isMed ? '🔸' : '✓'}</span>
+          <span>${f}</span>
+        </li>
+      `).join('');
+
+      const diagHtml = (anom.feature_diagnostics || []).map(d => {
+        const stColor = d.status.includes('Critical') || d.status.includes('Suspicious')
+          ? 'bg-rose-100 text-rose-700 border-rose-200'
+          : d.status.includes('Elevated')
+          ? 'bg-amber-100 text-amber-700 border-amber-200'
+          : 'bg-emerald-100 text-emerald-700 border-emerald-200';
+        return `
+          <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-1">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <span class="font-extrabold text-slate-900 dark:text-white text-xs">${d.feature}</span>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] font-bold text-cyan-700 dark:text-cyan-400">${d.metrics}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${stColor}">${d.status}</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">${d.insight}</p>
+          </div>
+        `;
+      }).join('');
+
+      const barGrad = isHigh ? 'from-rose-500 via-red-500 to-orange-500' : isMed ? 'from-amber-400 to-orange-500' : 'from-emerald-400 to-teal-500';
+
+      const suspiciousSection = `
+        <div class="p-5 rounded-2xl border-2 ${isHigh ? 'bg-rose-50/70 border-rose-300 dark:bg-rose-950/30 dark:border-rose-500/40' : isMed ? 'bg-amber-50/70 border-amber-300 dark:bg-amber-950/30 dark:border-amber-500/40' : 'bg-emerald-50/60 border-emerald-200 dark:bg-emerald-950/20 dark:border-emerald-500/30'} space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-slate-800 pb-3">
+            <div>
+              <div class="text-xs font-black uppercase tracking-wider flex items-center gap-1.5 ${isHigh ? 'text-rose-700 dark:text-rose-400' : isMed ? 'text-amber-700 dark:text-amber-400' : 'text-emerald-700 dark:text-emerald-400'}">
+                <span>${isSuspicious ? '🚨 Suspicious & Unusual Traffic Analysis' : '🛡️ Suspicious & Unusual Traffic Analysis: Benign'}</span>
+              </div>
+              <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mt-0.5">
+                Verdict: <span class="font-black text-slate-900 dark:text-white">${anom.verdict}</span> · Primary Threat: <span class="font-mono text-slate-900 dark:text-white">${anom.primary_threat}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl font-mono text-xs font-black ${isHigh ? 'bg-rose-600 text-white' : isMed ? 'bg-amber-500 text-white' : 'bg-emerald-600 text-white'}">
+                Suspicion Score: ${score}/100
+              </span>
+            </div>
+          </div>
+
+          <!-- Suspicion Meter -->
+          <div class="space-y-1">
+            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-900 rounded-full overflow-hidden border border-slate-300 dark:border-slate-800">
+              <div class="h-full bg-gradient-to-r ${barGrad} transition-all duration-700" style="width: ${Math.max(4, score)}%"></div>
+            </div>
+            <div class="flex justify-between text-[10px] font-bold text-slate-400">
+              <span>0 (Normal Baseline)</span>
+              <span>30+ (Unusual Traffic)</span>
+              <span>60+ (Spam / Flood / Exfiltration)</span>
+            </div>
+          </div>
+
+          <!-- Triggered Parameter Signals -->
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">Parameter Anomaly Findings:</div>
+            <ul class="space-y-1 text-xs">${flagsHtml}</ul>
+          </div>
+
+          <!-- All 5 Classifier Parameter Dimensions -->
+          <div class="space-y-2 pt-1">
+            <div class="text-[11px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">Classifier Metadata Parameter Breakdown (Zero-Payload):</div>
+            <div class="grid grid-cols-1 gap-2">${diagHtml}</div>
+          </div>
+
+          <div class="text-[11px] font-bold text-indigo-800 dark:text-indigo-300 bg-indigo-50/80 dark:bg-slate-900/90 p-3 rounded-xl border border-indigo-200 dark:border-slate-800">
+            🛡️ Action: <span class="font-semibold">${anom.recommendation}</span>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = `
+        <div class="glass-panel rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xl space-y-6">
+          <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-800/80 pb-4">
+            <div>
+              <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Flow Identifier</span>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white font-mono">${res.flow_id}</h3>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-full text-xs font-black uppercase ${isReview ? 'bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-500/20 dark:text-amber-400' : 'bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-400'}">
+                ${res.review_status}
+              </span>
+              <span class="text-xs text-slate-500 font-mono font-bold">Latency: ${res.latency_ms} ms</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <span class="text-xs text-slate-500 font-extrabold">Predicted Category</span>
+              <div class="text-3xl font-black text-cyan-600 dark:text-cyan-400 font-orbitron mt-1">${res.predicted_class}</div>
+              <div class="text-xs text-slate-500 mt-1 font-semibold">Calibrated Confidence: <span class="text-slate-900 dark:text-white font-black font-mono">${res.confidence_percentage}%</span></div>
+            </div>
+            <div class="bg-slate-50 dark:bg-slate-950/80 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+              <div class="flex justify-between text-xs mb-1.5 font-bold">
+                <span class="text-slate-500">Confidence Meter</span>
+                <span class="text-cyan-700 dark:text-cyan-400 font-mono">${res.confidence_percentage}%</span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 dark:bg-slate-900 rounded-full overflow-hidden border border-slate-300 dark:border-slate-800">
+                <div class="h-full bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500" style="width: ${res.confidence_percentage}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-3">Class Probability Shift</h4>
+            <div class="space-y-2.5">${probsHtml}</div>
+          </div>
+
+          <div class="bg-cyan-50/70 dark:bg-slate-950/90 border border-cyan-200 dark:border-cyan-500/30 rounded-xl p-4">
+            <h4 class="text-xs font-black uppercase tracking-wider text-cyan-700 dark:text-cyan-400 mb-2.5 flex items-center gap-2">
+              🔍 Why This Result? (Feature Signals)
+            </h4>
+            <ul class="space-y-1.5 text-xs">${signalsHtml}</ul>
+          </div>
+
+          ${suspiciousSection}
+        </div>
+      `;
+    }
+
+    function renderTimeline(metadata) {
+      const container = document.getElementById('timeline-container');
+      const pts = [];
+      const total = 24;
+      for (let i = 0; i < total; i++) {
+        const isUp = Math.random() < 0.15;
+        const sz = Math.round(metadata.avg_packet_size * (0.85 + Math.random() * 0.3));
+        pts.push({ id: i, size: sz, isUp: isUp });
+      }
+
+      const bars = pts.map(p => `
+        <div class="flex-1 h-full flex items-end">
+          <div class="w-full rounded-t ${p.isUp ? 'bg-amber-500' : 'bg-cyan-500'}" style="height: ${Math.min(100, (p.size/1500)*100)}%" title="Size: ${p.size}B"></div>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="glass-panel rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xl space-y-3">
+          <div class="flex justify-between items-center">
+            <h4 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              ⏱️ Flow Fingerprint Timeline
+            </h4>
+            <span class="text-xs text-emerald-700 dark:text-emerald-400 font-mono font-bold">Payload Bytes Opened: 0</span>
+          </div>
+          <div class="h-24 bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-3 flex items-end gap-1">
+            ${bars}
+          </div>
+        </div>
+      `;
+    }
+
+    async function loadEvaluation() {
+      try {
+        const res = await fetch('/evaluation');
+        const data = await res.json();
+
+        document.getElementById('eval-metrics-cards').innerHTML = `
+          <div class="glass-card p-4 rounded-2xl border border-emerald-200 dark:border-slate-800 bg-emerald-50/40">
+            <div class="text-xs text-slate-500 font-extrabold uppercase">Overall Accuracy</div>
+            <div class="text-3xl font-black text-emerald-600 dark:text-emerald-400 font-mono">${(data.accuracy*100).toFixed(2)}%</div>
+          </div>
+          <div class="glass-card p-4 rounded-2xl border border-cyan-200 dark:border-slate-800 bg-cyan-50/40">
+            <div class="text-xs text-slate-500 font-extrabold uppercase">Precision (Weighted)</div>
+            <div class="text-3xl font-black text-cyan-600 dark:text-cyan-400 font-mono">${(data.precision*100).toFixed(2)}%</div>
+          </div>
+          <div class="glass-card p-4 rounded-2xl border border-purple-200 dark:border-slate-800 bg-purple-50/40">
+            <div class="text-xs text-slate-500 font-extrabold uppercase">Recall (Weighted)</div>
+            <div class="text-3xl font-black text-purple-600 dark:text-purple-400 font-mono">${(data.recall*100).toFixed(2)}%</div>
+          </div>
+          <div class="glass-card p-4 rounded-2xl border border-pink-200 dark:border-slate-800 bg-pink-50/40">
+            <div class="text-xs text-slate-500 font-extrabold uppercase">F1 Score</div>
+            <div class="text-3xl font-black text-pink-600 dark:text-pink-400 font-mono">${(data.f1*100).toFixed(2)}%</div>
+          </div>
+        `;
+
+        const cm = data.confusion_matrix;
+        const classes = data.classes;
+
+        let cmRows = cm.map((row, rIdx) => `
+          <tr class="border-b border-slate-200 dark:border-slate-800">
+            <td class="p-2.5 text-left font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-950/60">${classes[rIdx]}</td>
+            ${row.map((val, cIdx) => `
+              <td class="p-2.5 text-center font-mono font-bold ${rIdx === cIdx ? 'bg-cyan-100 text-cyan-800 dark:bg-cyan-500/20 dark:text-cyan-300 border border-cyan-300' : val>0?'bg-rose-100 text-rose-800':'text-slate-400'}">
+                ${val}
+              </td>
+            `).join('')}
+          </tr>
+        `).join('');
+
+        document.getElementById('confusion-matrix-container').innerHTML = `
+          <div class="glass-panel rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xl">
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+              📊 Confusion Matrix Heatmap
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs font-semibold">
+                <thead>
+                  <tr class="text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                    <th class="p-2.5 text-left">Actual \\ Predicted</th>
+                    ${classes.map(c => `<th class="p-2.5 text-center">${c.split(' ')[0]}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody>${cmRows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('baseline-comparison-list').innerHTML = data.methods_compared.map(m => `
+          <div class="p-3.5 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl space-y-1">
+            <div class="flex justify-between items-center font-black text-slate-900 dark:text-white">
+              <span>${m.method}</span>
+              <span class="text-cyan-600 dark:text-cyan-400 font-mono">${(m.accuracy*100).toFixed(1)}%</span>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-500 font-medium">
+              <span>Latency: ${m.avg_latency_ms} ms</span>
+              <span>${m.status}</span>
+            </div>
+          </div>
+        `).join('');
+
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function initCharts() {
+      const ctx = document.getElementById('trafficDistChart');
+      if (!ctx || typeof Chart === 'undefined') return;
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Video Streaming', 'Voice/Call', 'Web Browsing', 'File Transfer', 'Gaming', 'Other'],
+          datasets: [{
+            label: 'Benchmark Flow Distribution',
+            data: [120, 120, 120, 120, 120, 120],
+            backgroundColor: [
+              'rgba(6, 182, 212, 0.85)',
+              'rgba(16, 185, 129, 0.85)',
+              'rgba(168, 85, 247, 0.85)',
+              'rgba(236, 72, 153, 0.85)',
+              'rgba(245, 158, 11, 0.85)',
+              'rgba(100, 116, 139, 0.85)'
+            ],
+            borderColor: 'rgba(255, 255, 255, 0.8)',
+            borderWidth: 1.5,
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { ticks: { color: '#64748b', font: { weight: 'bold' } }, grid: { color: 'rgba(203, 213, 225, 0.4)' } },
+            x: { ticks: { color: '#64748b', font: { weight: 'bold' } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // Initialize SPA on load (skip_db_save = true so only user-submitted classifications are saved)
+    window.addEventListener('DOMContentLoaded', () => {
+      initCharts();
+      loadEvaluation();
+      runPrediction(DEFAULT_VIDEO_SAMPLE, true);
+    });
+  </script>
+</body>
+</html>

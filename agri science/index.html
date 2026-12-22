@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vanachara AgriShield | Smart Crop Protection &amp; Agricultural Intelligence</title>
+  <meta name="description" content="An eco-friendly agricultural intelligence platform combining edge camera sensors, field AI instructions, crop disease protection, and zero-harm wildlife deterrence.">
+  <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+
+  <!-- SUBTLE FLOATING BOTANICAL BACKGROUND LAYER -->
+  <div class="botanical-bg" aria-hidden="true">
+    <div class="organic-shape organic-shape-1"></div>
+    <div class="organic-shape organic-shape-2"></div>
+    <div class="organic-shape organic-shape-3"></div>
+
+    <!-- Delicate Corner Wheat / Leaf Line Illustration (Top Left) -->
+    <svg class="botanical-corner botanical-top-left" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M20 180 C45 125, 85 80, 150 30"/>
+      <path d="M55 130 C35 118, 28 96, 46 82 C62 96, 65 115, 55 130 Z"/>
+      <path d="M84 98 C108 102, 122 118, 114 134 C94 128, 84 114, 84 98 Z"/>
+      <path d="M112 68 C94 56, 90 36, 108 26 C122 40, 122 56, 112 68 Z"/>
+      <path d="M132 48 C154 50, 166 64, 160 80 C142 76, 132 62, 132 48 Z"/>
+    </svg>
+
+    <!-- Delicate Corner Crop Illustration (Bottom Right) -->
+    <svg class="botanical-corner botanical-bottom-right" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M190 200 C165 135, 135 85, 70 35"/>
+      <path d="M162 145 C182 132, 190 110, 174 96 C158 108, 154 128, 162 145 Z"/>
+      <path d="M134 108 C110 110, 96 126, 104 142 C122 138, 134 122, 134 108 Z"/>
+      <path d="M104 72 C120 58, 124 38, 106 28 C94 42, 94 58, 104 72 Z"/>
+    </svg>
+
+    <!-- Slow-Floating Botanical Leaves & Crop Sprigs -->
+    <svg class="floating-leaf leaf-a" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M26 6C14 6 6 14 6 26C18 26 26 18 26 6Z"/>
+      <path d="M6 26L18 14"/>
+    </svg>
+    <svg class="floating-leaf leaf-b" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M16 4C9 10 8 20 16 28C24 20 23 10 16 4Z"/>
+      <path d="M16 28V10"/>
+    </svg>
+    <svg class="floating-leaf leaf-c" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M26 6C14 6 6 14 6 26C18 26 26 18 26 6Z"/>
+      <path d="M6 26L17 15"/>
+    </svg>
+    <svg class="floating-leaf leaf-d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M16 4C9 10 8 20 16 28C24 20 23 10 16 4Z"/>
+      <path d="M16 28V12"/>
+    </svg>
+    <svg class="floating-leaf leaf-e" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M16 27V7"/>
+      <path d="M16 19C11 18 9 14 11 10C14 11 16 14 16 19Z"/>
+      <path d="M16 14C21 13 23 9 21 5C18 6 16 9 16 14Z"/>
+    </svg>
+    <svg class="floating-leaf leaf-f" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M26 6C14 6 6 14 6 26C18 26 26 18 26 6Z"/>
+    </svg>
+    <svg class="floating-leaf leaf-g" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M16 27V7"/>
+      <path d="M16 20C10 19 8 15 10 11C14 12 16 15 16 20Z"/>
+      <path d="M16 15C22 14 24 10 22 6C18 7 16 10 16 15Z"/>
+    </svg>
+    <svg class="floating-leaf leaf-h" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M16 4C9 10 8 20 16 28C24 20 23 10 16 4Z"/>
+    </svg>
+  </div>
+
+  <!-- HEADER NAVIGATION -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="brand-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Vanachara <span>AgriShield</span></h1>
+          <span>Smart Crop Intelligence • AS01</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-tab="demo-view">Field Monitor</button>
+        <button class="nav-btn" data-tab="proposal-view">Platform Overview</button>
+        <button class="nav-btn" data-tab="arch-view">Architecture</button>
+        <button class="nav-btn" data-tab="roadmap-view">Execution Plan</button>
+      </nav>
+
+      <div class="nav-cta">
+        <div class="badge-hackathon">
+          <span class="badge-dot"></span>
+          <span>Live Field System</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span>Problem Statement AS01</span>
+            <span>•</span>
+            <span>Agricultural Intelligence Platform</span>
+          </div>
+          <h1 class="hero-title">
+            Protect Crops &amp; Predict <span class="accent-word">Wild Intrusion</span> With Zero Ecosystem Harm.
+          </h1>
+          <p class="hero-subtitle">
+            Vanachara AgriShield unites edge camera sensors, crop disease surveillance, dynamic acoustic deterrence, and actionable field AI instructions to safeguard harvests sustainably.
+          </p>
+          <div class="hero-actions">
+            <a href="#demo-section" class="btn-primary" onclick="document.querySelector('.tab-btn[data-tab=\'demo-view\']').click()">
+              <svg class="btn-icon" viewBox="0 0 24 24">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              <span>Open Live Field Monitor</span>
+            </a>
+            <a href="#demo-section" class="btn-secondary" onclick="document.querySelector('.tab-btn[data-tab=\'proposal-view\']').click()">
+              <svg class="btn-icon" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              <span>Read Platform Proposal</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- HERO STATUS OVERVIEW CARD -->
+        <div class="hero-status-card">
+          <div class="card-header-row" style="margin-bottom: 12px;">
+            <span style="font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; color: var(--color-green); text-transform: uppercase;">Perimeter Status</span>
+            <span class="status-pill">Active Monitoring</span>
+          </div>
+          <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 10px;">Zero-Harm Ecosystem Guarantee</h3>
+          <p style="font-size: 0.9rem; color: var(--forest-sub); line-height: 1.6;">
+            Electric fencing and physical traps injure wildlife and disrupt biodiversity. AgriShield deters wild boars using directional ultrasonic sweeps and randomized predator calls while monitoring crop health continuously.
+          </p>
+          <div class="hero-stat-pair">
+            <div class="hero-mini-stat">
+              <div class="hero-mini-val">100%</div>
+              <div class="hero-mini-lbl">Non-Lethal Deterrence</div>
+            </div>
+            <div class="hero-mini-stat">
+              <div class="hero-mini-val">&lt; 200ms</div>
+              <div class="hero-mini-lbl">On-Device Edge Latency</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- METRICS SUMMARY ROW -->
+      <div class="metrics-row">
+        <div class="metric-card">
+          <div class="metric-value accent">88%</div>
+          <div class="metric-label">Projected Crop Yield Loss Reduced</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">24/7</div>
+          <div class="metric-label">Thermal, Acoustic &amp; Canopy Vision</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value accent">0%</div>
+          <div class="metric-label">Wildlife Injury Rate</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">Solar IoT</div>
+          <div class="metric-label">Autonomous Off-Grid Field Nodes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE AGRICULTURAL INTELLIGENCE PILLARS -->
+  <section class="pillars-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Core Capabilities</div>
+        <h2 class="section-title">Integrated Agricultural Intelligence</h2>
+        <p class="section-subtitle">
+          Four coordinated modules designed for real-world farm perimeters, crop health protection, and low-power rural deployment.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <!-- Feature 1: Edge Camera Sensor -->
+        <article class="pillar-card">
+          <div>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </div>
+            <h3>Edge Camera Sensor</h3>
+            <p>
+              Solar-powered thermal and night-vision field cameras classify wild boars from livestock on-device without cloud dependency.
+            </p>
+          </div>
+          <div class="pillar-meta">
+            <span>YOLOv8-Nano Vision</span>
+            <span>30 FPS</span>
+          </div>
+        </article>
+
+        <!-- Feature 2: Field AI Instructions -->
+        <article class="pillar-card">
+          <div>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 18h6"/>
+                <path d="M10 22h4"/>
+                <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
+              </svg>
+            </div>
+            <h3>Field AI Instructions</h3>
+            <p>
+              Translates sensor telemetry, moon visibility, and crop maturity into clear preventive actions and sector-level guidance.
+            </p>
+          </div>
+          <div class="pillar-meta">
+            <span>Predictive Matrix</span>
+            <span>Real-Time</span>
+          </div>
+        </article>
+
+        <!-- Feature 3: Disease Protection -->
+        <article class="pillar-card">
+          <div>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>Disease Protection</h3>
+            <p>
+              Tracks leaf moisture, canopy density, and microclimate shifts to detect fungal blight and rust risks before spread.
+            </p>
+          </div>
+          <div class="pillar-meta">
+            <span>Canopy Diagnostics</span>
+            <span>Preventive</span>
+          </div>
+        </article>
+
+        <!-- Feature 4: Eco-Friendly Dynamic Detection Engine -->
+        <article class="pillar-card">
+          <div>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+            </div>
+            <h3>Eco-Friendly Dynamic Detection Engine</h3>
+            <p>
+              Combines acoustic rustle sensing with randomized ultrasonic sweeps (18–22 kHz) so wildlife retreats safely without habituation.
+            </p>
+          </div>
+          <div class="pillar-meta">
+            <span>Adaptive Audio</span>
+            <span>Zero Harm</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN TABBED INTERACTIVE WORKSPACE -->
+  <main class="container" id="demo-section">
+    <div class="tab-section">
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="demo-view">Live Field Simulator</button>
+        <button class="tab-btn" data-tab="proposal-view">Proposal &amp; Features</button>
+        <button class="tab-btn" data-tab="arch-view">Hardware &amp; AI Architecture</button>
+        <button class="tab-btn" data-tab="roadmap-view">Execution Plan</button>
+      </div>
+
+      <!-- TAB 1: LIVE FIELD SIMULATOR -->
+      <div class="tab-content active" id="demo-view">
+        <div class="demo-grid">
+
+          <!-- LEFT COLUMN: EDGE CAMERA, ECO DETERRENT & DISEASE PROTECTION -->
+          <div class="demo-column">
+            <!-- Edge Camera Sensor Feed -->
+            <div class="glass-card">
+              <div class="card-header-row">
+                <div class="card-title-wrap">
+                  <div class="icon-box">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                      <circle cx="12" cy="13" r="4"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>Edge Camera Sensor</h3>
+                    <div class="card-subtitle">Perimeter optical &amp; thermal feed • CAM-02 Sector B2</div>
+                  </div>
+                </div>
+                <span class="hud-tag rec"><span class="hud-dot"></span> LIVE FEED</span>
+              </div>
+
+              <!-- CANVAS INTERACTIVE FEED -->
+              <div class="feed-container">
+                <canvas id="aiCanvas"></canvas>
+              </div>
+
+              <!-- SIMULATION CONTROLS -->
+              <div class="feed-controls">
+                <button class="sim-btn danger" id="btnSimulateBoar">
+                  <svg class="btn-icon" viewBox="0 0 24 24">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                  <span>Simulate Wild Boar Intrusion</span>
+                </button>
+                <button class="sim-btn" id="btnToggleThermal">
+                  <svg class="btn-icon" viewBox="0 0 24 24">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <span>Toggle Thermal / Night Vision</span>
+                </button>
+                <button class="sim-btn success" id="btnTriggerDeterrent">
+                  <svg class="btn-icon" viewBox="0 0 24 24">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  </svg>
+                  <span>Fire Dynamic Deterrent</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Eco-Friendly Dynamic Detection Engine -->
+            <div class="glass-card audio-card">
+              <div>
+                <div class="card-header-row" style="margin-bottom: 10px;">
+                  <div class="card-title-wrap">
+                    <div class="icon-box">
+                      <svg viewBox="0 0 24 24">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <h3>Eco-Friendly Dynamic Detection Engine</h3>
+                      <div class="card-subtitle">Non-lethal Web Audio synthesizer &amp; acoustic deterrent</div>
+                    </div>
+                  </div>
+                  <span class="status-pill">Audio Ready</span>
+                </div>
+                <p style="font-size: 0.86rem; color: var(--forest-sub);">
+                  Emits randomized ultrasonic frequency sweeps (18 kHz – 22 kHz) layered with adaptive predator acoustic profiles to prevent animal habituation without harming wildlife.
+                </p>
+              </div>
+
+              <!-- WAVE BAR ANIMATION -->
+              <div class="sound-wave-box">
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+              </div>
+
+              <div class="audio-meta-row">
+                <span>Sweep Range: 18.0 – 22.0 kHz (Ultrasonic)</span>
+                <span>Anti-Habituation: Randomized</span>
+              </div>
+            </div>
+
+            <!-- Disease Protection Module -->
+            <div class="glass-card">
+              <div class="card-header-row">
+                <div class="card-title-wrap">
+                  <div class="icon-box">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                      <path d="M9 12l2 2 4-4"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>Disease Protection</h3>
+                    <div class="card-subtitle">Early foliar blight, fungal moisture &amp; crop health surveillance</div>
+                  </div>
+                </div>
+                <span class="status-pill">Canopy Healthy</span>
+              </div>
+
+              <div class="disease-metrics-list">
+                <div class="disease-metric-item">
+                  <div class="disease-metric-label">Canopy Health Index</div>
+                  <div class="disease-metric-value" style="color: var(--color-green);">96.4%</div>
+                </div>
+                <div class="disease-metric-item">
+                  <div class="disease-metric-label">Leaf Moisture Level</div>
+                  <div class="disease-metric-value">62% Optimal</div>
+                </div>
+                <div class="disease-metric-item">
+                  <div class="disease-metric-label">Fungal Blight Risk</div>
+                  <div class="disease-metric-value" style="color: var(--color-green);">Low (8%)</div>
+                </div>
+              </div>
+
+              <ul class="guidance-list">
+                <li class="guidance-item">
+                  <span class="guidance-badge">Sector B2</span>
+                  <div class="guidance-text">
+                    <strong>Sugarcane Red Rot &amp; Leaf Spot Check</strong>
+                    <span>Optical spectral scan shows normal chlorophyll balance; schedule morning irrigation before 07:30 AM to minimize overnight leaf wetness.</span>
+                  </div>
+                </li>
+                <li class="guidance-item">
+                  <span class="guidance-badge">Sector A1 &amp; C3</span>
+                  <div class="guidance-text">
+                    <strong>Preventive Bio-Fungicide Window</strong>
+                    <span>Humidity remains below fungal threshold (78%). No chemical intervention required; continue passive airflow spacing.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: RISK PREDICTOR, DEVICE GRID & FARMER ALERT HUB -->
+          <div class="demo-column">
+            <!-- AI INTRUSION RISK PREDICTOR -->
+            <div class="glass-card">
+              <div class="card-header-row">
+                <div class="card-title-wrap">
+                  <div class="icon-box">
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>AI Intrusion Risk Predictor</h3>
+                    <div class="card-subtitle">Environmental probability model</div>
+                  </div>
+                </div>
+                <span id="riskBadge" class="status-pill">CALCULATING...</span>
+              </div>
+
+              <div class="risk-score-box">
+                <div id="overallRiskScore" class="risk-score-number">78%</div>
+                <div class="risk-score-caption">Intrusion Probability for Sector B2 (Sugarcane)</div>
+              </div>
+
+              <!-- SLIDERS -->
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Time of Day</span>
+                  <span id="valTime">Midnight (Peak)</span>
+                </div>
+                <input type="range" id="sliderTime" min="0" max="100" value="85">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Moon Visibility &amp; Darkness</span>
+                  <span id="valMoon">20% Visibility</span>
+                </div>
+                <input type="range" id="sliderMoon" min="0" max="100" value="20">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Crop Stage (Sugarcane Maturity)</span>
+                  <span id="valCrop">Harvest Ready</span>
+                </div>
+                <input type="range" id="sliderCrop" min="0" max="100" value="90">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Proximity to Forest Boundary</span>
+                  <span id="valForest">150m</span>
+                </div>
+                <input type="range" id="sliderForest" min="0" max="100" value="80">
+              </div>
+
+              <!-- FARM SECTOR GRID HEATMAP & DEVICE LIST -->
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 22px; margin-bottom: 12px;">
+                <h4 style="font-size: 0.94rem; font-weight: 600;">Interactive Farm Grid Status</h4>
+                <button class="sim-btn success" id="btnOpenAddDevice" style="padding: 6px 12px; font-size: 0.8rem;">
+                  <svg class="btn-icon" viewBox="0 0 24 24">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                  <span>Add Device</span>
+                </button>
+              </div>
+
+              <!-- REGISTERED DEVICES CHIPS BAR -->
+              <div style="margin-bottom: 12px;" id="deviceListBar">
+                <span style="font-size: 0.76rem; color: var(--forest-muted); display: block; margin-bottom: 6px; font-weight: 500;">Connected Field Nodes:</span>
+                <span class="device-chip"><span class="dot-status green"></span> Cam-02 (Sector B2)</span>
+                <span class="device-chip"><span class="dot-status green"></span> PIR-01 (Sector A1)</span>
+                <span class="device-chip"><span class="dot-status green"></span> Speaker-03 (Sector C3)</span>
+              </div>
+
+              <div class="grid-container" id="gridContainer">
+                <div class="sector-tile safe">
+                  <div class="sector-name">Sector A1</div>
+                  <div class="sector-crop">Wheat</div>
+                  <span class="sector-status-pill">SAFE (12%)</span>
+                </div>
+                <div class="sector-tile high-risk" id="sectorB2">
+                  <div class="sector-name">Sector B2</div>
+                  <div class="sector-crop">Sugarcane</div>
+                  <span class="sector-status-pill">CRITICAL (78%)</span>
+                </div>
+                <div class="sector-tile med-risk">
+                  <div class="sector-name">Sector C3</div>
+                  <div class="sector-crop">Maize</div>
+                  <span class="sector-status-pill">WARN (45%)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- FARMER ALERT HUB MOCKUP -->
+            <div class="glass-card">
+              <div class="card-header-row" style="margin-bottom: 14px;">
+                <div class="card-title-wrap">
+                  <div class="icon-box">
+                    <svg viewBox="0 0 24 24">
+                      <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                      <line x1="12" y1="18" x2="12.01" y2="18"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>Farmer Alert Hub</h3>
+                    <div class="card-subtitle">Live GSM / WhatsApp dispatch log</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phone-mockup">
+                <div class="phone-screen">
+                  <div class="phone-header">
+                    <span>AgriShield Field Alerts</span>
+                    <span>4G LTE • 98%</span>
+                  </div>
+
+                  <div id="phoneChatFeed" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column;">
+                    <div class="chat-bubble">
+                      <strong>AGRISHIELD MONITORING</strong>
+                      <p>AgriShield AI is active across 6 field sectors. Zero intrusions recorded in the last 24 hours.</p>
+                      <div class="chat-time">08:00 AM</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- FIELD AI INSTRUCTIONS & DIAGNOSTIC ASSISTANT -->
+        <div class="glass-card ai-assistant-card">
+          <div class="ai-card-header">
+            <div class="card-title-wrap">
+              <div class="icon-box">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 18h6"/>
+                  <path d="M10 22h4"/>
+                  <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Field AI Instructions &amp; Intelligence Explainer</h3>
+                <p class="card-subtitle">
+                  Review automated field recommendations or query how Edge Vision, Disease Protection, Risk Matrix, and Eco-Deterrence operate.
+                </p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <span class="hud-tag">Model: YOLOv8-Edge + Acoustic FFT</span>
+              <button class="sim-btn success" id="btnRunAIDiagnostic" style="padding: 7px 14px; font-size: 0.82rem;">
+                <svg class="btn-icon" viewBox="0 0 24 24">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                </svg>
+                <span>Run Live AI Diagnostic</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PRESET QUESTION CHIPS -->
+          <div class="ai-chip-group">
+            <span style="font-size: 0.78rem; color: var(--forest-muted); width: 100%; display: block; margin-bottom: 2px; font-weight: 500;">Field Guidance &amp; System Questions:</span>
+            <button class="ai-chip-btn active" data-question="boar-vision">How does Edge Vision detect wild boars?</button>
+            <button class="ai-chip-btn" data-question="disease-protection">How does Disease Protection monitor crop health?</button>
+            <button class="ai-chip-btn" data-question="risk-matrix">How is the Intrusion Risk Score calculated?</button>
+            <button class="ai-chip-btn" data-question="ultrasonic">Why does ultrasonic sound deter animals safely?</button>
+            <button class="ai-chip-btn" data-question="offgrid">How do low-power IoT nodes operate off-grid?</button>
+            <button class="ai-chip-btn" data-question="livestock">Does it disturb domestic cattle &amp; pets?</button>
+          </div>
+
+          <!-- PROMPT INPUT BAR -->
+          <div class="ai-prompt-box">
+            <input type="text" id="aiQueryInput" class="ai-input" placeholder="Ask a field question (e.g., 'What happens at 2 AM?' or 'How do we prevent blight?')...">
+            <button class="btn-primary" id="btnAskAI" style="padding: 10px 20px; font-size: 0.88rem;">
+              <span>Ask Field AI</span>
+            </button>
+          </div>
+
+          <!-- AI RESPONSE DISPLAY BOX -->
+          <div class="ai-response-card" id="aiResponseCard">
+            <div class="ai-response-header">
+              <span style="font-weight: 600; color: var(--color-green); font-size: 0.84rem;">FIELD AI DIAGNOSTIC REPORT</span>
+              <span id="aiTimestamp" style="font-size: 0.76rem; color: var(--forest-muted);">Ready</span>
+            </div>
+            <div class="ai-response-body" id="aiResponseBody">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 12px; flex-wrap: wrap;">
+                <h4 style="color: var(--color-forest); font-size: 1.05rem;">Edge Computer Vision Model (YOLOv8-Nano)</h4>
+                <span class="status-pill">96.8% Detection Precision</span>
+              </div>
+              <p><strong>1. Thermal &amp; RGB Dual Perception:</strong> Camera nodes capture 1080p thermal infrared and night-vision frames at 30 FPS along forest boundaries.</p>
+              <p><strong>2. On-Device Edge YOLOv8 Processing:</strong> Running on local NPU hardware, the model identifies quadrupedal motion vectors specific to <i>Sus scrofa</i> (Wild Boar).</p>
+              <p><strong>3. Field Instruction:</strong> Keep Sector B2 perimeter path clear of tall weeds within 1.5m of sensor poles to preserve unobstructed thermal sightlines.</p>
+              <div class="ai-response-grid">
+                <div class="ai-stat-box">
+                  <div class="ai-stat-title">Bounding Box Speed</div>
+                  <div class="ai-stat-val">165 ms</div>
+                </div>
+                <div class="ai-stat-box">
+                  <div class="ai-stat-title">False Positive Rate</div>
+                  <div class="ai-stat-val">&lt; 1.2%</div>
+                </div>
+                <div class="ai-stat-box">
+                  <div class="ai-stat-title">Target Classification</div>
+                  <div class="ai-stat-val">Wild Pig / Boar</div>
+                </div>
+              </div>
+              <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--forest-muted);">
+                <span>Inference Latency: 165 ms</span>
+                <span>Status: Verified Edge Execution</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PROPOSAL & FEATURES -->
+      <div class="tab-content" id="proposal-view">
+        <div class="proposal-grid">
+
+          <div class="glass-card proposal-card">
+            <h3>Problem Analysis &amp; Why AS01 Matters</h3>
+            <p style="color: var(--forest-sub); margin-bottom: 18px; font-size: 0.92rem;">
+              Wild boar intrusion into agricultural fields is one of the leading causes of overnight crop loss for rural farming communities. Conventional responses—such as electric fencing, snares, or pyrotechnics—pose safety hazards and harm local biodiversity.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <span class="feature-icon">✓</span>
+                <span><strong>Zero Wildlife Injury:</strong> Operates strictly via targeted ultrasonic frequency sweeps and directional light pulses.</span>
+              </li>
+              <li>
+                <span class="feature-icon">✓</span>
+                <span><strong>Anti-Habituation Modulation:</strong> Randomized acoustic intervals ensure wild boars do not adapt to fixed deterrent sirens.</span>
+              </li>
+              <li>
+                <span class="feature-icon">✓</span>
+                <span><strong>Predictive Crop Intelligence:</strong> Forecasts high-risk nights and foliar disease windows using environmental telemetry and crop maturity.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="glass-card proposal-card">
+            <h3>Core Platform Capabilities</h3>
+            <ul class="feature-list">
+              <li>
+                <span class="feature-icon">1</span>
+                <span><strong>Edge Camera Sensor:</strong> Real-time YOLOv8 object detection tuned for nocturnal wild boar identification.</span>
+              </li>
+              <li>
+                <span class="feature-icon">2</span>
+                <span><strong>Field AI Instructions:</strong> Clear operational recommendations tailored to sector risk levels and crop maturity.</span>
+              </li>
+              <li>
+                <span class="feature-icon">3</span>
+                <span><strong>Disease Protection:</strong> Continuous leaf-moisture and canopy health monitoring for early blight prevention.</span>
+              </li>
+              <li>
+                <span class="feature-icon">4</span>
+                <span><strong>Eco-Friendly Dynamic Detection Engine:</strong> Acoustic sensing paired with non-lethal ultrasonic deterrence and solar autonomy.</span>
+              </li>
+            </ul>
+
+            <h4 style="margin-top: 22px; font-size: 0.95rem; font-weight: 600;">Technology Stack</h4>
+            <div class="tech-chips">
+              <span class="chip">Python YOLOv8</span>
+              <span class="chip">TensorFlow Lite</span>
+              <span class="chip">Raspberry Pi 5 / ESP32-CAM</span>
+              <span class="chip">Web Audio API</span>
+              <span class="chip">HTML5 / CSS3</span>
+              <span class="chip">Twilio SMS Gateway</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TAB 3: SYSTEM ARCHITECTURE -->
+      <div class="tab-content" id="arch-view">
+        <div class="glass-card">
+          <div class="section-header" style="margin-bottom: 22px;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 6px;">End-to-End System Architecture</h3>
+            <p style="color: var(--forest-sub); font-size: 0.92rem;">
+              Vanachara AgriShield combines low-latency Edge IoT hardware with predictive analytics to protect fields without constant internet connectivity.
+            </p>
+          </div>
+
+          <div class="arch-grid">
+            <div class="arch-step-card">
+              <div class="icon-box">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                  <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                  <line x1="12" y1="20" x2="12.01" y2="20"/>
+                </svg>
+              </div>
+              <div class="arch-step-title">1. Edge Sensing Nodes</div>
+              <p style="font-size: 0.88rem; color: var(--forest-sub);">
+                Solar-powered ESP32-CAM, canopy moisture, and thermal PIR sensor nodes placed along forest perimeters detect motion, microclimate shifts, and acoustic rustles.
+              </p>
+            </div>
+
+            <div class="arch-step-card">
+              <div class="icon-box">
+                <svg viewBox="0 0 24 24">
+                  <rect x="4" y="4" width="16" height="16" rx="2"/>
+                  <rect x="9" y="9" width="6" height="6"/>
+                  <line x1="9" y1="1" x2="9" y2="4"/>
+                  <line x1="15" y1="1" x2="15" y2="4"/>
+                  <line x1="9" y1="20" x2="9" y2="23"/>
+                  <line x1="15" y1="20" x2="15" y2="23"/>
+                  <line x1="20" y1="9" x2="23" y2="9"/>
+                  <line x1="20" y1="14" x2="23" y2="14"/>
+                  <line x1="1" y1="9" x2="4" y2="9"/>
+                  <line x1="1" y1="14" x2="4" y2="14"/>
+                </svg>
+              </div>
+              <div class="arch-step-title">2. AI Processing Engine</div>
+              <p style="font-size: 0.88rem; color: var(--forest-sub);">
+                On-device YOLOv8 distinguishes wild boars from domestic livestock in under 200ms while evaluating foliar disease indicators locally.
+              </p>
+            </div>
+
+            <div class="arch-step-card">
+              <div class="icon-box">
+                <svg viewBox="0 0 24 24">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+              </div>
+              <div class="arch-step-title">3. Deterrent &amp; Alert Dispatch</div>
+              <p style="font-size: 0.88rem; color: var(--forest-sub);">
+                Triggers directional ultrasonic speakers and optical pulses while sending immediate SMS/WhatsApp field instructions to the farmer's mobile hub.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: EXECUTION ROADMAP -->
+      <div class="tab-content" id="roadmap-view">
+        <div class="glass-card">
+          <h3 style="font-size: 1.25rem; margin-bottom: 20px;">Execution Roadmap (24-Hour Implementation Plan)</h3>
+
+          <div class="roadmap-list">
+            <div class="roadmap-item">
+              <div class="roadmap-time">Hours 0 – 4</div>
+              <div>
+                <strong>Problem Definition &amp; Field Dataset Curation</strong>
+                <p style="font-size: 0.88rem; color: var(--forest-sub); margin-top: 4px;">
+                  Curate nocturnal wild boar camera-trap imagery, foliar crop health references, and perimeter acoustic samples.
+                </p>
+              </div>
+            </div>
+
+            <div class="roadmap-item">
+              <div class="roadmap-time">Hours 4 – 12</div>
+              <div>
+                <strong>Edge Model Training &amp; Platform Interface</strong>
+                <p style="font-size: 0.88rem; color: var(--forest-sub); margin-top: 4px;">
+                  Fine-tune lightweight YOLOv8-Nano detection models and build the agricultural command dashboard.
+                </p>
+              </div>
+            </div>
+
+            <div class="roadmap-item">
+              <div class="roadmap-time">Hours 12 – 18</div>
+              <div>
+                <strong>Synthesizer &amp; Telemetry Simulation Integration</strong>
+                <p style="font-size: 0.88rem; color: var(--forest-sub); margin-top: 4px;">
+                  Integrate Web Audio ultrasonic sweeps, interactive risk matrix sliders, device pairing, and farmer mobile alerts.
+                </p>
+              </div>
+            </div>
+
+            <div class="roadmap-item">
+              <div class="roadmap-time">Hours 18 – 24</div>
+              <div>
+                <strong>Field Verification &amp; Live Demonstration</strong>
+                <p style="font-size: 0.88rem; color: var(--forest-sub); margin-top: 4px;">
+                  Validate end-to-end detection, non-lethal deterrent triggering, and real-time farmer alert dispatch.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p style="font-weight: 600; color: var(--color-forest);">Vanachara AgriShield — Smart Crop Protection Platform (AS01)</p>
+      <p style="font-size: 0.82rem; margin-top: 6px; color: var(--forest-muted);">
+        Sustainable Agricultural Intelligence • Zero Wildlife Harm Guaranteed
+      </p>
+    </div>
+  </footer>
+
+  <!-- ADD DEVICE MODAL OVERLAY -->
+  <div class="modal-overlay" id="addDeviceModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">
+          <h3>Register New Field Device</h3>
+          <p>Deploy a camera node, PIR motion sensor, or acoustic deterrent to your farm grid</p>
+        </div>
+        <button class="btn-close-modal" id="btnCloseDeviceModal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="addDeviceForm" novalidate>
+        <!-- DEVICE TYPE SELECTOR TOGGLE -->
+        <div class="modal-form-group">
+          <label class="modal-label">Device Type</label>
+          <div class="device-type-group">
+            <button type="button" class="type-btn active" data-type="Camera">
+              <svg class="btn-icon" viewBox="0 0 24 24">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              <span>Camera</span>
+            </button>
+            <button type="button" class="type-btn" data-type="Motion Sensor">
+              <svg class="btn-icon" viewBox="0 0 24 24">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <line x1="12" y1="20" x2="12.01" y2="20"/>
+              </svg>
+              <span>Motion Sensor</span>
+            </button>
+            <button type="button" class="type-btn" data-type="Acoustic Sensor">
+              <svg class="btn-icon" viewBox="0 0 24 24">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              </svg>
+              <span>Acoustic Sensor</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- DEVICE NAME -->
+        <div class="modal-form-group">
+          <label class="modal-label" for="devNameInput">Device Label / Name <span style="color: var(--color-green);">*</span></label>
+          <input
+            type="text"
+            id="devNameInput"
+            class="modal-input"
+            placeholder="e.g. North Sugarcane Boundary, Sector B2"
+          >
+        </div>
+
+        <!-- SECTOR & LOCATION PICKER -->
+        <div class="modal-form-group">
+          <label class="modal-label" for="devSectorSelect">Field Sector Location <span style="color: var(--color-green);">*</span></label>
+          <select id="devSectorSelect" class="modal-select">
+            <option value="Sector B2">Sector B2 (Sugarcane - Forest Boundary)</option>
+            <option value="Sector A1">Sector A1 (Wheat - North Perimeter)</option>
+            <option value="Sector C3">Sector C3 (Maize - South Fence)</option>
+            <option value="Sector A2">Sector A2 (Paddy - East Gate)</option>
+            <option value="Sector B1">Sector B1 (Center Field)</option>
+          </select>
+
+          <div class="map-picker-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span class="picker-hint">Node pinned to selected field sector perimeter</span>
+          </div>
+        </div>
+
+        <!-- CONNECTION & POWER ROW -->
+        <div class="modal-row">
+          <div class="modal-form-group">
+            <label class="modal-label" for="devConnSelect">Connection Method</label>
+            <select id="devConnSelect" class="modal-select">
+              <option value="Wi-Fi">Wi-Fi (2.4 GHz)</option>
+              <option value="GSM">GSM / 4G LTE</option>
+              <option value="LoRa">LoRaWAN Mesh</option>
+            </select>
+          </div>
+
+          <div class="modal-form-group">
+            <label class="modal-label" for="devPowerSelect">Power Source</label>
+            <select id="devPowerSelect" class="modal-select">
+              <option value="Solar">Solar Panel + LiFePO4</option>
+              <option value="Battery">Battery Pack</option>
+              <option value="Wired">AC Grid Mains</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- OPTIONAL PHOTO UPLOAD -->
+        <div class="modal-form-group">
+          <label class="modal-label" for="devPhotoInput">Device Installation Photo (Optional)</label>
+          <input type="file" id="devPhotoInput" class="modal-input" accept="image/*" style="padding: 8px;">
+        </div>
+
+        <!-- TEST CONNECTION BAR -->
+        <div class="test-conn-bar">
+          <div class="conn-status-text" id="connStatusReadout">Status: Ready to pair</div>
+          <button type="button" class="sim-btn" id="btnTestConn" style="padding: 6px 12px; font-size: 0.8rem;">
+            <span>Test Connection</span>
+          </button>
+        </div>
+
+        <!-- MODAL FOOTER ACTIONS -->
+        <div style="display: flex; gap: 10px; margin-top: 22px; justify-content: flex-end;">
+          <button type="button" class="sim-btn" id="btnCancelModal">Cancel</button>
+          <button type="submit" class="sim-btn success" id="btnSaveDevice" style="padding: 10px 20px;">
+            <span>Save Device</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>
